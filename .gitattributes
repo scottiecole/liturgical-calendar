@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+
+# Keep repo-only files out of GitHub's auto-generated archives
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore

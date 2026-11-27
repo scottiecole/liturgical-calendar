@@ -39,6 +39,10 @@ Requires WordPress 5.8+ and PHP 7.4+.
 - Visitors can browse from last year through two years ahead. Requests outside that range are ignored.
 - Deactivating the plugin clears its cached data and leaves your page alone.
 
+### Timezone
+
+"Today" follows the timezone in **Settings → General**. Pick a city (for example, Chicago) rather than UTC or a fixed offset, so the calendar changes days at your local midnight and handles daylight saving time.
+
 ### Page caching
 
 If your host caches pages (for example, GoDaddy Managed WordPress), a cached copy can keep showing yesterday as "today" after midnight. Exclude the calendar page from the page cache, or flush the cache daily.

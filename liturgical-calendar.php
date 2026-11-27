@@ -3,7 +3,7 @@
  * Plugin Name:       Catholic Liturgical Calendar (US)
  * Plugin URI:        https://thecatholiccommunity.com/liturgical-calendar/
  * Description:       Shows today's celebration and a monthly liturgical calendar for the Dioceses of the United States, using the Liturgical Calendar API. Shortcodes: [liturgical_calendar], [litcal_today], [litcal_info], [litcal_month].
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            The Catholic Community
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class LitCal_US {
 
-	const VERSION       = '1.3.0';
+	const VERSION       = '1.3.1';
 	const API_BASE      = 'https://litcal.johnromanodorazio.com/api/v5';
 	const NATION        = 'US';
 	const CACHE_TTL     = WEEK_IN_SECONDS;      // fresh copy at most once a week per year
@@ -101,17 +101,17 @@ final class LitCal_US {
 	 */
 	public static function get_year( $year ) {
 		$year = (int) $year;
-		$key  = 'litcal_us_v3_' . $year;
+		$key  = 'litcal_us_v4_' . $year;
 
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
 
-		$backup_key = 'litcal_us_v3_backup_' . $year;
+		$backup_key = 'litcal_us_v4_backup_' . $year;
 
 		// Recently failed: don't hammer the API, serve the last good copy if we have one.
-		if ( get_transient( 'litcal_us_v3_fail_' . $year ) ) {
+		if ( get_transient( 'litcal_us_v4_fail_' . $year ) ) {
 			$backup = get_option( $backup_key );
 			return is_array( $backup ) ? $backup : null;
 		}
@@ -123,7 +123,7 @@ final class LitCal_US {
 			return $fetched;
 		}
 
-		set_transient( 'litcal_us_v3_fail_' . $year, 1, self::FAIL_TTL );
+		set_transient( 'litcal_us_v4_fail_' . $year, 1, self::FAIL_TTL );
 		$backup = get_option( $backup_key );
 		return is_array( $backup ) ? $backup : null;
 	}
@@ -187,7 +187,7 @@ final class LitCal_US {
 			}
 			$key  = isset( $e['event_key'] ) ? (string) $e['event_key'] : '';
 			$name = isset( $e['name'] ) ? (string) $e['name'] : '';
-			$name = trim( preg_replace( '/^\[\s*US\s*\]\s*/i', '', $name ) ); // whole calendar is US; drop the tag
+			$name = trim( preg_replace( '/^\[\s*USA?\s*\]\s*/i', '', $name ) ); // whole calendar is US; drop the tag
 			$is_sunday = 0 === (int) gmdate( 'w', gmmktime( 12, 0, 0, $m, $d, $y ) ) && false !== stripos( $name, 'Sunday' );
 			if ( $is_sunday ) {
 				$grade_label = 'Sunday';
@@ -759,7 +759,7 @@ final class LitCal_US {
 .litcal-cell__today{margin-left:auto;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--litcal-gold);border-radius:999px;padding:.1rem .45rem}
 .litcal-cell__name{color:var(--litcal-ink)}
 .litcal-cell.is-major .litcal-cell__name{font-weight:700;color:var(--litcal-navy)}
-.litcal-cell__grade{color:var(--litcal-muted);font-size:.62rem;text-transform:uppercase;letter-spacing:.03em;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}
+.litcal-cell__grade{color:var(--litcal-muted);font-size:.68rem;font-variant-caps:normal;letter-spacing:.01em;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:keep-all}
 .litcal-cell__opt{color:var(--litcal-muted);font-style:italic}
 .litcal-cell__more{color:var(--litcal-muted);font-size:.72rem}
 .litcal-cell .litcal-hdo{align-self:flex-start;font-size:.6rem;margin-top:.15rem}

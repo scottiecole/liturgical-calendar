@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1
+
+- The "[ USA ]" tag is now removed from names (for example, Thanksgiving), not just "[ US ]".
+- Rank labels in the grid use normal capitalization so long ones like "Commemoration" fit instead of being cut off.
+- README: set the WordPress timezone so "today" changes at your local midnight.
+
 ## 1.3.0
 
 - Moved the season note and upcoming holy days below the month calendar.
